@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZOZOH4X - Premium Earn</title>
+    
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5971164694743633" crossorigin="anonymous"></script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root { --gold: #f59e0b; --blue: #3b82f6; --glass: rgba(255, 255, 255, 0.05); }
+        body { font-family: 'Outfit', sans-serif; background: #020617; color: white; margin: 0; padding: 20px; overflow-x: hidden; }
+        
+        .premium-card { background: linear-gradient(135deg, #1e293b, #0f172a); border: 1px solid rgba(255,255,255,0.1); border-radius: 30px; padding: 30px; width: 100%; max-width: 380px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5); position: relative; }
+        
+        .badge { background: var(--gold); color: black; padding: 5px 12px; border-radius: 20px; font-size: 10px; font-weight: 800; position: absolute; top: -10px; right: 20px; box-shadow: 0 4px 10px rgba(245, 158, 11, 0.4); }
+
+        .balance-title { font-size: 14px; color: #94a3b8; text-transform: uppercase; letter-spacing: 2px; }
+        .balance-value { font-size: 56px; font-weight: 800; margin: 5px 0; background: linear-gradient(to right, #fff, #94a3b8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+        .btn-gold { background: linear-gradient(90deg, #f59e0b, #d97706); border: none; padding: 18px; width: 100%; border-radius: 20px; color: black; font-size: 18px; font-weight: 700; cursor: pointer; transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1); margin-top: 20px; box-shadow: 0 10px 20px rgba(245, 158, 11, 0.2); }
+        .btn-gold:active { transform: scale(0.95); }
+        .btn-gold:disabled { background: #334155; color: #64748b; transform: scale(1); box-shadow: none; }
+
+        .loader-bar { width: 0%; height: 4px; background: var(--gold); border-radius: 10px; margin-top: 15px; transition: width 0.5s ease; }
+
+        .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 25px; }
+        .stat-item { background: var(--glass); padding: 15px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.05); text-align: center; }
+        
+        #status { font-size: 12px; color: #64748b; margin-top: 15px; text-align: center; }
+    </style>
+</head>
+<body>
+
+<div style="display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 90vh;">
+    <div class="premium-card">
+        <div class="badge">V.I.P MEMBER</div>
+        <div class="balance-title">Current Balance</div>
+        <div class="balance-value">₹<span id="bal">0.00</span></div>
+        
+        <div class="stats">
+            <div class="stat-item">
+                <div style="font-size: 10px; color: #64748b;">TOTAL ADS</div>
+                <div id="count" style="font-size: 20px; font-weight: 600;">0</div>
+            </div>
+            <div class="stat-item">
+                <div style="font-size: 10px; color: #64748b;">LEVEL</div>
+                <div style="font-size: 20px; font-weight: 600; color: #3b82f6;">PRO</div>
+            </div>
+        </div>
+
+        <button id="adBtn" class="btn-gold" onclick="loadPremiumAd()">WATCH & EARN GOLD</button>
+        <div id="loader" class="loader-bar"></div>
+        <div id="status">Ready to load premium content...</div>
+    </div>
+    
+    <div style="margin-top: 20px; font-size: 10px; color: #334155;">
+        Powered by AdMob High-CPM Server
+    </div>
+</div>
+
+<script>
+    const AD_UNIT_ID = "ca-app-pub-5971164694743633/3829514770"; //
+    let balance = parseFloat(localStorage.getItem('premium_bal')) || 0.00;
+    let totalAds = parseInt(localStorage.getItem('total_ads')) || 0;
+
+    document.getElementById('bal').innerText = balance.toFixed(2);
+    document.getElementById('count').innerText = totalAds;
+
+    function loadPremiumAd() {
+        const btn = document.getElementById('adBtn');
+        const loader = document.getElementById('loader');
+        const status = document.getElementById('status');
+
+        btn.disabled = true;
+        status.innerText = "🔍 Fetching High-Value Google Ad...";
+        
+        let progress = 0;
+        const barInterval = setInterval(() => {
+            progress += 10;
+            loader.style.width = progress + "%";
+            if(progress >= 100) clearInterval(barInterval);
+        }, 300);
+
+        // AdMob logic (Starts when Google approves your domain)
+        setTimeout(() => {
+            try {
+                // Here Google Rewarded logic will trigger
+                balance += 0.75; // Premium Reward
+                totalAds += 1;
+                
+                localStorage.setItem('premium_bal', balance);
+                localStorage.setItem('total_ads', totalAds);
+                
+                document.getElementById('bal').innerText = balance.toFixed(2);
+                document.getElementById('count').innerText = totalAds;
+                
+                status.innerText = "✨ Success! ₹0.75 added to your wallet.";
+                startCooldown(20);
+            } catch(e) {
+                status.innerText = "❌ No Ad available in your region.";
+                btn.disabled = false;
+            }
+        }, 4000);
+    }
+
+    function startCooldown(s) {
+        let t = s;
+        const btn = document.getElementById('adBtn');
+        const loader = document.getElementById('loader');
+        const timer = setInterval(() => {
+            document.getElementById('status').innerText = `Next ad in ${t}s...`;
+            t--;
+            if(t < 0) {
+                clearInterval(timer);
+                btn.disabled = false;
+                loader.style.width = "0%";
+                document.getElementById('status').innerText = "Ready to Earn!";
+            }
+        }, 1000);
+    }
+</script>
+
+</body>
+</html>
